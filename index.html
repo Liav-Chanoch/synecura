@@ -37,15 +37,19 @@
   --ink:#221C17;
   --ink-soft:#4A4038;
   --body:#6E6359;
-  --muted:#8A7E73;
-  --faint:#A39689;
+  --muted:#6F655C;
+  --faint:#776B60;
   --accent:#9B4A32;
   --amber:#CE8A52;
   --hair:rgba(34,28,23,0.10);
   --hair-2:rgba(34,28,23,0.14);
   --hair-3:rgba(34,28,23,0.22);
   --card-line:rgba(34,28,23,0.09);
-  --accent-line:rgba(155,74,50,0.4);
+  /* Hairlines are the design language, so they stay faint where they only
+     divide. A border a visitor must see to work the control it belongs to
+     is a different thing, and uses --edge: 3:1 on all three papers. */
+  --edge:rgba(34,28,23,0.52);
+  --accent-line:rgba(155,74,50,0.7);
   --sys1:#B4562F;
   --sys2:#D0A05C;
   --sys3:#C2703A;
@@ -56,6 +60,9 @@
   --air:clamp(48px,8vh,96px);
   --ease:cubic-bezier(.4,0,.2,1);
   --exp:cubic-bezier(.16,1,.3,1);
+  /* Turned by the accessibility toolbar. Every font size is a multiple of
+     it, so one value moves the whole scale and nothing else. */
+  --ts:1;
 }
 *,*::before,*::after{ box-sizing:border-box; }
 html{ background:var(--paper); scroll-behavior:smooth; }
@@ -77,22 +84,22 @@ a:hover{ color:var(--accent); }
 /* ---------- type ---------- */
 .mono{
   font-family:var(--m); font-weight:500; text-transform:uppercase;
-  font-size:11.5px; letter-spacing:.16em; color:var(--muted);
+  font-size:calc(11.5px * var(--ts)); letter-spacing:.16em; color:var(--muted);
 }
 h1,h2,h3{ margin:0; font-weight:300; color:var(--ink); text-wrap:balance; }
-h1{ font-size:clamp(40px,5.2vw,86px); line-height:1.02; letter-spacing:-.045em; }
-h2{ font-size:clamp(30px,3.6vw,58px); line-height:1.08; letter-spacing:-.04em; }
-#contact h2{ font-size:clamp(36px,4.6vw,76px); line-height:1.04; letter-spacing:-.045em; }
+h1{ font-size:calc(clamp(40px,5.2vw,86px) * var(--ts)); line-height:1.02; letter-spacing:-.045em; }
+h2{ font-size:calc(clamp(30px,3.6vw,58px) * var(--ts)); line-height:1.08; letter-spacing:-.04em; }
+#contact h2{ font-size:calc(clamp(36px,4.6vw,76px) * var(--ts)); line-height:1.04; letter-spacing:-.045em; }
 em.acc, .acc{ font-style:italic; font-weight:inherit; color:var(--accent); }
 p{ margin:0; text-wrap:pretty; }
-.lead{ font-size:clamp(15.5px,1.2vw,18px); line-height:1.7; color:var(--body); }
-.hero__sub{ font-size:clamp(16px,1.3vw,19px); line-height:1.6; color:var(--body); max-width:480px; }
-#contact .lead{ font-size:clamp(16px,1.3vw,19px); max-width:600px; }
+.lead{ font-size:calc(clamp(15.5px,1.2vw,18px) * var(--ts)); line-height:1.7; color:var(--body); }
+.hero__sub{ font-size:calc(clamp(16px,1.3vw,19px) * var(--ts)); line-height:1.6; color:var(--body); max-width:480px; }
+#contact .lead{ font-size:calc(clamp(16px,1.3vw,19px) * var(--ts)); max-width:600px; }
 
 /* ---------- eyebrow ---------- */
 .eyebrow{
   display:flex; align-items:baseline; gap:12px;
-  font-family:var(--m); font-weight:500; font-size:11.5px; letter-spacing:.16em;
+  font-family:var(--m); font-weight:500; font-size:calc(11.5px * var(--ts)); letter-spacing:.16em;
 }
 .eyebrow b{ color:var(--accent); font-weight:500; }
 .eyebrow span{ color:var(--muted); }
@@ -100,29 +107,29 @@ p{ margin:0; text-wrap:pretty; }
 /* ---------- buttons ---------- */
 .btn{
   display:inline-flex; align-items:center; gap:12px; white-space:nowrap;
-  padding:16px 26px; border-radius:999px; font-size:15px; font-weight:500;
+  padding:16px 26px; border-radius:999px; font-size:calc(15px * var(--ts)); font-weight:500;
   min-height:44px; transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
 }
 .btn--ink{ background:var(--ink); color:var(--paper); }
 .btn--ink:hover{ background:var(--accent); color:var(--paper); }
-.btn--accent{ background:var(--accent); color:var(--paper); font-size:16px; padding:17px 28px; }
+.btn--accent{ background:var(--accent); color:var(--paper); font-size:calc(16px * var(--ts)); padding:17px 28px; }
 .btn--accent:hover{ background:var(--ink); color:var(--paper); }
-.btn--out{ border:1px solid var(--hair-3); color:var(--ink); font-size:16px; }
+.btn--out{ border:1px solid var(--edge); color:var(--ink); font-size:calc(16px * var(--ts)); }
 .btn--out:hover{ border-color:var(--accent); color:var(--accent); }
-.btn__go{ font-size:16px; line-height:1; }
+.btn__go{ font-size:calc(16px * var(--ts)); line-height:1; }
 .tlink{
-  font-size:15px; color:var(--body); white-space:nowrap;
-  border-bottom:1px solid rgba(34,28,23,0.2); padding-bottom:3px;
+  font-size:calc(15px * var(--ts)); color:var(--body); white-space:nowrap;
+  border-bottom:1px solid var(--edge); padding-bottom:3px;
   transition:color .2s var(--ease), border-color .2s var(--ease);
 }
 .tlink:hover{ color:var(--accent); border-color:var(--accent); }
 .pill{
-  font-family:var(--m); font-weight:500; font-size:10px; letter-spacing:.14em;
+  font-family:var(--m); font-weight:500; font-size:calc(10px * var(--ts)); letter-spacing:.14em;
   text-transform:uppercase; color:var(--accent);
   padding:5px 10px; border:1px solid var(--accent-line); border-radius:999px;
 }
 .tag{
-  font-family:var(--m); font-weight:500; font-size:10.5px; letter-spacing:.14em;
+  font-family:var(--m); font-weight:500; font-size:calc(10.5px * var(--ts)); letter-spacing:.14em;
   text-transform:uppercase; color:var(--body);
   padding:8px 14px; border:1px solid var(--hair-2); border-radius:999px;
 }
@@ -136,7 +143,7 @@ p{ margin:0; text-wrap:pretty; }
 }
 .wordmark{
   display:flex; align-items:baseline;
-  font-size:22px; font-weight:600; letter-spacing:-.04em; line-height:1;
+  font-size:calc(22px * var(--ts)); font-weight:600; letter-spacing:-.04em; line-height:1;
 }
 .wordmark i{ font-style:normal; color:var(--accent); }
 .wordmark u{
@@ -144,12 +151,12 @@ p{ margin:0; text-wrap:pretty; }
   width:.27em; height:.27em; margin-left:.12em; border-radius:2px; background:var(--accent);
 }
 .wordmark:hover{ color:inherit; }
-.nav{ display:flex; align-items:center; gap:clamp(18px,2.6vw,40px); font-size:14px; color:var(--body); }
+.nav{ display:flex; align-items:center; gap:clamp(18px,2.6vw,40px); font-size:calc(14px * var(--ts)); color:var(--body); }
 .nav__a{ white-space:nowrap; }
 .nav__a:hover{ color:var(--ink); }
 .nav__cta{
   display:flex; align-items:center; gap:10px; white-space:nowrap; min-height:44px;
-  padding:11px 18px; border:1px solid rgba(155,74,50,0.5); border-radius:999px;
+  padding:11px 18px; border:1px solid var(--accent); border-radius:999px;
   color:var(--accent); font-weight:500;
   transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
 }
@@ -183,7 +190,7 @@ p{ margin:0; text-wrap:pretty; }
 }
 .hero__eyebrow{
   display:flex; align-items:center; gap:12px;
-  font-family:var(--m); font-weight:500; font-size:11.5px; letter-spacing:.16em;
+  font-family:var(--m); font-weight:500; font-size:calc(11.5px * var(--ts)); letter-spacing:.16em;
   text-transform:uppercase; color:var(--muted);
 }
 .hero__rule{ display:block; width:22px; height:1px; background:var(--accent); flex:none; }
@@ -195,14 +202,14 @@ p{ margin:0; text-wrap:pretty; }
 .scroll{
   position:absolute; left:var(--pad-x); bottom:clamp(26px,4vh,44px);
   display:flex; align-items:center; gap:12px;
-  font-family:var(--m); font-size:10.5px; letter-spacing:.16em; color:var(--faint);
+  font-family:var(--m); font-size:calc(10.5px * var(--ts)); letter-spacing:.16em; color:var(--faint);
 }
 .scroll span.r{ display:block; width:40px; height:1px; background:rgba(34,28,23,0.18); }
 
 /* ---------- 01 services ---------- */
 .rows{ display:flex; flex-direction:column; }
 .rows__label{
-  font-family:var(--m); font-weight:500; font-size:11px; letter-spacing:.16em;
+  font-family:var(--m); font-weight:500; font-size:calc(11px * var(--ts)); letter-spacing:.16em;
   text-transform:uppercase; color:var(--faint); padding-bottom:18px;
 }
 .srow{
@@ -212,14 +219,14 @@ p{ margin:0; text-wrap:pretty; }
   color:var(--ink); transition:color .3s var(--ease), padding .3s var(--ease);
 }
 .rows__end{ border-top:1px solid var(--hair); }
-.srow__n{ font-family:var(--m); font-weight:500; font-size:11.5px; letter-spacing:.14em; color:var(--faint); transition:color .3s var(--ease); }
+.srow__n{ font-family:var(--m); font-weight:500; font-size:calc(11.5px * var(--ts)); letter-spacing:.14em; color:var(--faint); transition:color .3s var(--ease); }
 .srow__c{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.srow__t{ font-size:clamp(22px,2.4vw,36px); font-weight:400; letter-spacing:-.03em; line-height:1.15; }
-.srow__s{ font-size:14.5px; line-height:1.5; color:var(--muted); transition:color .3s var(--ease); }
+.srow__t{ font-size:calc(clamp(22px,2.4vw,36px) * var(--ts)); font-weight:400; letter-spacing:-.03em; line-height:1.15; }
+.srow__s{ font-size:calc(14.5px * var(--ts)); line-height:1.5; color:var(--muted); transition:color .3s var(--ease); }
 .srow__go{
   display:flex; align-items:center; justify-content:center; flex:none;
-  width:44px; height:44px; border:1px solid var(--hair-2); border-radius:50%;
-  font-size:16px; transition:border-color .3s var(--ease);
+  width:44px; height:44px; border:1px solid var(--edge); border-radius:50%;
+  font-size:calc(16px * var(--ts)); transition:border-color .3s var(--ease);
 }
 @media (hover:hover){
   .srow:hover{ color:var(--accent); padding-left:10px; }
@@ -235,12 +242,12 @@ p{ margin:0; text-wrap:pretty; }
   padding:clamp(20px,3vh,30px) 0; border-top:1px solid var(--hair);
 }
 .steps .step:last-child{ border-bottom:1px solid var(--hair); }
-.step__n{ font-family:var(--m); font-weight:500; font-size:11.5px; letter-spacing:.14em; color:var(--faint); padding-top:6px; }
+.step__n{ font-family:var(--m); font-weight:500; font-size:calc(11.5px * var(--ts)); letter-spacing:.14em; color:var(--faint); padding-top:6px; }
 .step__c{ display:flex; flex-direction:column; gap:8px; min-width:0; }
 .step__h{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; width:100%; text-align:left; }
-.step__t{ font-size:clamp(19px,1.6vw,24px); font-weight:400; letter-spacing:-.025em; color:var(--ink); }
+.step__t{ font-size:calc(clamp(19px,1.6vw,24px) * var(--ts)); font-weight:400; letter-spacing:-.025em; color:var(--ink); }
 .step__sign{ display:none; }
-.step__body p{ font-size:15px; line-height:1.65; color:var(--body); }
+.step__body p{ font-size:calc(15px * var(--ts)); line-height:1.65; color:var(--body); }
 
 /* ---------- risk ---------- */
 .risk{
@@ -249,7 +256,7 @@ p{ margin:0; text-wrap:pretty; }
   border-radius:4px; background:var(--paper-deep);
 }
 .risk__sq{ flex:none; display:block; width:8px; height:8px; margin-top:12px; border-radius:2px; background:var(--accent); }
-.risk p{ font-size:clamp(18px,1.7vw,26px); font-weight:300; letter-spacing:-.02em; line-height:1.45; color:var(--ink); }
+.risk p{ font-size:calc(clamp(18px,1.7vw,26px) * var(--ts)); font-weight:300; letter-spacing:-.02em; line-height:1.45; color:var(--ink); }
 .risk__tail{ color:var(--muted); }
 
 /* ---------- 03 cards ---------- */
@@ -261,9 +268,9 @@ p{ margin:0; text-wrap:pretty; }
   transition:border-color .3s var(--ease), transform .3s var(--ease);
 }
 @media (hover:hover){ .card:hover{ border-color:var(--accent-line); transform:translateY(-2px); } }
-.card__e{ font-family:var(--m); font-weight:500; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
-.card__t{ font-size:clamp(18px,1.4vw,21px); font-weight:400; letter-spacing:-.02em; line-height:1.3; color:var(--ink); }
-.card p{ font-size:15px; line-height:1.65; color:var(--body); }
+.card__e{ font-family:var(--m); font-weight:500; font-size:calc(10.5px * var(--ts)); letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+.card__t{ font-size:calc(clamp(18px,1.4vw,21px) * var(--ts)); font-weight:400; letter-spacing:-.02em; line-height:1.3; color:var(--ink); }
+.card p{ font-size:calc(15px * var(--ts)); line-height:1.65; color:var(--body); }
 .card__sign{ display:none; }
 
 /* ---------- 04 clients ---------- */
@@ -276,7 +283,7 @@ p{ margin:0; text-wrap:pretty; }
   display:flex; align-items:center; justify-content:center;
   min-height:clamp(120px,17vh,170px); padding:24px;
   border-right:1px solid var(--hair); border-bottom:1px solid var(--hair);
-  font-size:clamp(16px,1.3vw,20px); font-weight:400; letter-spacing:-.02em;
+  font-size:calc(clamp(16px,1.3vw,20px) * var(--ts)); font-weight:400; letter-spacing:-.02em;
   color:var(--ink-soft); text-align:center;
   transition:background .3s var(--ease), color .3s var(--ease);
 }
@@ -292,7 +299,7 @@ p{ margin:0; text-wrap:pretty; }
 .foot{
   display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
   padding-top:26px; border-top:1px solid rgba(34,28,23,0.12);
-  font-family:var(--m); font-weight:500; font-size:11px; letter-spacing:.15em; color:var(--muted);
+  font-family:var(--m); font-weight:500; font-size:calc(11px * var(--ts)); letter-spacing:.15em; color:var(--muted);
 }
 .foot i{ font-style:normal; color:var(--accent); }
 
@@ -303,13 +310,13 @@ p{ margin:0; text-wrap:pretty; }
 .field{ display:flex; flex-direction:column; gap:6px; }
 .field > label{
   font-family:var(--m); font-weight:500; text-transform:uppercase;
-  font-size:11px; letter-spacing:.14em; color:var(--muted);
+  font-size:calc(11px * var(--ts)); letter-spacing:.14em; color:var(--muted);
 }
 .field__wrap{ position:relative; }
 .field input, .field textarea{
   width:100%; background:transparent; border:0; border-radius:0;
-  border-bottom:1px solid var(--hair-2); padding:8px 0 12px; margin:0;
-  font-family:var(--f); font-size:clamp(15.5px,1.3vw,18px); line-height:1.5; color:var(--ink);
+  border-bottom:1px solid var(--edge); padding:8px 0 12px; margin:0;
+  font-family:var(--f); font-size:calc(clamp(15.5px,1.3vw,18px) * var(--ts)); line-height:1.5; color:var(--ink);
 }
 .field input{ min-height:44px; }
 .field textarea{ resize:vertical; min-height:84px; }
@@ -319,12 +326,12 @@ p{ margin:0; text-wrap:pretty; }
   transition:transform .34s var(--exp);
 }
 .field__wrap:focus-within::after{ transform:scaleX(1); }
-.field input::placeholder, .field textarea::placeholder{ color:var(--faint); }
+.field input::placeholder, .field textarea::placeholder{ color:var(--muted); }
 /* Off screen rather than hidden, so a bot fills it and a screen reader skips it. */
 .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .form__send{ align-self:flex-start; }
 .form__send[disabled]{ opacity:.55; cursor:default; }
-.form__status{ font-size:14.5px; line-height:1.5; color:var(--body); }
+.form__status{ font-size:calc(14.5px * var(--ts)); line-height:1.5; color:var(--body); }
 .form__status:empty{ display:none; }
 .form__status[data-state="err"]{ color:var(--accent); }
 .form__status[data-state="ok"]{ color:var(--ink); }
@@ -332,9 +339,9 @@ p{ margin:0; text-wrap:pretty; }
 .sent{ display:none; align-items:flex-start; gap:14px; max-width:560px; }
 .sent.on{ display:flex; }
 .sent__sq{ flex:none; display:block; width:8px; height:8px; margin-top:10px; border-radius:2px; background:var(--accent); }
-.sent__t{ font-size:clamp(19px,1.6vw,24px); font-weight:400; color:var(--ink); }
-.sent__b{ font-size:15px; line-height:1.65; color:var(--body); margin-top:6px; }
-.sent__again{ margin-top:10px; font-size:14px; color:var(--body); border-bottom:1px solid var(--hair-2); padding-bottom:2px; min-height:44px; }
+.sent__t{ font-size:calc(clamp(19px,1.6vw,24px) * var(--ts)); font-weight:400; color:var(--ink); }
+.sent__b{ font-size:calc(15px * var(--ts)); line-height:1.65; color:var(--body); margin-top:6px; }
+.sent__again{ margin-top:10px; font-size:calc(14px * var(--ts)); color:var(--body); border-bottom:1px solid var(--edge); padding-bottom:2px; min-height:44px; }
 .sent__again:hover{ color:var(--accent); border-color:var(--accent); }
 
 /* ---------- service overlay ----------
@@ -353,13 +360,13 @@ p{ margin:0; text-wrap:pretty; }
 .exit{
   display:inline-flex; align-items:center; gap:10px; flex:0 0 auto;
   padding:11px 20px 11px 11px; min-height:44px; border-radius:999px;
-  background:var(--ink); color:var(--paper); font-size:14px; font-weight:500;
+  background:var(--ink); color:var(--paper); font-size:calc(14px * var(--ts)); font-weight:500;
   transition:background .25s var(--ease), transform .25s var(--ease);
 }
 .exit:hover{ background:var(--accent); color:var(--paper); transform:translateX(-3px); }
 .exit__c{
   width:26px; height:26px; border-radius:999px; background:var(--paper); color:var(--ink);
-  display:grid; place-items:center; font-size:13px; flex:0 0 auto;
+  display:grid; place-items:center; font-size:calc(13px * var(--ts)); flex:0 0 auto;
 }
 .exit:hover .exit__c{ color:var(--accent); }
 .ov__div{ width:1px; align-self:stretch; background:var(--hair); flex:0 0 auto; }
@@ -367,8 +374,8 @@ p{ margin:0; text-wrap:pretty; }
 .chips::-webkit-scrollbar{ display:none; }
 .chip{
   flex:0 0 auto; white-space:nowrap; min-height:44px;
-  padding:10px 16px; border:1px solid var(--hair-2); border-radius:999px;
-  font-family:var(--m); font-weight:500; font-size:10.5px; letter-spacing:.14em;
+  padding:10px 16px; border:1px solid var(--edge); border-radius:999px;
+  font-family:var(--m); font-weight:500; font-size:calc(10.5px * var(--ts)); letter-spacing:.14em;
   text-transform:uppercase; color:var(--body);
   transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
 }
@@ -377,13 +384,13 @@ p{ margin:0; text-wrap:pretty; }
 .ov__eyebrow{ margin-top:clamp(20px,3.4vh,44px); color:var(--muted); }
 .ov h3{
   margin:10px 0 0; font-weight:300; color:var(--ink);
-  font-size:clamp(26px,3vw,44px); letter-spacing:-.04em; line-height:1.06;
+  font-size:calc(clamp(26px,3vw,44px) * var(--ts)); letter-spacing:-.04em; line-height:1.06;
 }
 .stage{ position:relative; width:100%; height:clamp(260px,52vh,620px); flex:0 0 auto; margin-top:clamp(20px,4.2vh,54px); }
 .stage canvas{ position:absolute; inset:0; width:100%; height:100%; }
 .oplabel{
   position:absolute; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none;
-  font-family:var(--m); font-weight:500; font-size:10px; letter-spacing:.12em;
+  font-family:var(--m); font-weight:500; font-size:calc(10px * var(--ts)); letter-spacing:.12em;
   text-transform:uppercase; color:var(--muted);
 }
 .syslist{ display:contents; }
@@ -396,14 +403,14 @@ p{ margin:0; text-wrap:pretty; }
 }
 .syscard:hover{ background:var(--paper); box-shadow:0 14px 32px -24px rgba(34,28,23,0.4); }
 .syscard__row{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
-.syscard__i{ font-family:var(--m); font-weight:500; font-size:10px; letter-spacing:.14em; color:currentColor; flex:0 0 auto; }
-.syscard__t{ font-weight:400; color:var(--ink); font-size:clamp(13.5px,1.1vw,16.5px); letter-spacing:-.02em; line-height:1.25; }
+.syscard__i{ font-family:var(--m); font-weight:500; font-size:calc(10px * var(--ts)); letter-spacing:.14em; color:var(--sys-text,currentColor); flex:0 0 auto; }
+.syscard__t{ font-weight:400; color:var(--ink); font-size:calc(clamp(13.5px,1.1vw,16.5px) * var(--ts)); letter-spacing:-.02em; line-height:1.25; }
 .popup{
   position:absolute; display:none; z-index:6;
   width:clamp(292px,27vw,430px);
   padding:clamp(18px,2.2vh,25px) clamp(19px,1.8vw,27px);
   border:1px solid var(--hair); border-radius:4px; background:var(--paper-raised);
-  color:var(--body); font-size:15px; line-height:1.6;
+  color:var(--body); font-size:calc(15px * var(--ts)); line-height:1.6;
   box-shadow:0 18px 40px -24px rgba(34,28,23,0.35);
 }
 .popup.on{ display:block; }
@@ -419,10 +426,10 @@ p{ margin:0; text-wrap:pretty; }
    ========================================================== */
 @media (max-width:760px){
   :root{ --pad-x:20px; --pad-y:clamp(64px,10vh,96px); --air:clamp(32px,5vh,56px); }
-  h1{ font-size:34px; }
-  h2{ font-size:28px; }
-  #contact h2{ font-size:30px; }
-  .lead, .hero__sub, #contact .lead{ font-size:16px; }
+  h1{ font-size:calc(34px * var(--ts)); }
+  h2{ font-size:calc(28px * var(--ts)); }
+  #contact h2{ font-size:calc(30px * var(--ts)); }
+  .lead, .hero__sub, #contact .lead{ font-size:calc(16px * var(--ts)); }
   .nav__a{ display:none; }
   .nav__cta{ display:none; }
   /* The wordmark and the hero text link are the two things a thumb reaches
@@ -433,42 +440,232 @@ p{ margin:0; text-wrap:pretty; }
     display:flex; align-items:center; justify-content:center; gap:10px;
     position:fixed; left:14px; right:14px; bottom:14px; z-index:30;
     min-height:48px; padding:14px 20px; border-radius:999px;
-    background:var(--ink); color:var(--paper); font-size:15px; font-weight:500;
+    background:var(--ink); color:var(--paper); font-size:calc(15px * var(--ts)); font-weight:500;
   }
   .mcta:hover{ color:var(--paper); }
   #top{ min-height:auto; padding:clamp(96px,16vh,130px) var(--pad-x) 40px; }
   .hero__canvas{ min-height:300px; order:2; }
   #hero-net{ left:0; top:0; width:100%; height:100%; }
   .scroll{ display:none; }
+  /* A pill that may not wrap cannot hold the longest label on a narrow
+     phone, and the overflow is clipped rather than scrolled, so the end
+     of the label is simply lost. On a phone the label wraps. */
+  .btn{ white-space:normal; }
   .srow{ grid-template-columns:40px minmax(0,1fr) auto; gap:12px; padding:20px 0; }
-  .srow__t{ font-size:21px; }
-  .srow__s{ font-size:13.5px; }
+  .srow__t{ font-size:calc(21px * var(--ts)); }
+  .srow__s{ font-size:calc(13.5px * var(--ts)); }
   .srow__go{ width:44px; height:44px; }
   .step{ grid-template-columns:36px minmax(0,1fr); gap:12px; padding:14px 0; }
   /* The accordion is a phone behaviour: the body is behind a tap. */
   .step__h{ display:flex; align-items:center; justify-content:space-between; min-height:46px; }
-  .step__sign{ display:block; font-size:20px; color:var(--muted); line-height:1; }
+  .step__sign{ display:block; font-size:calc(20px * var(--ts)); color:var(--muted); line-height:1; }
   .step__body{ display:none; padding-top:6px; }
   .step.open .step__body{ display:block; }
-  .client{ min-height:96px; padding:18px; font-size:15px; }
+  .client{ min-height:96px; padding:18px; font-size:calc(15px * var(--ts)); }
   #contact{ padding:clamp(80px,12vh,120px) var(--pad-x) 90px; }
   .ov{ padding:16px var(--pad-x) 20px; }
-  .ov h3{ font-size:24px; }
+  .ov h3{ font-size:calc(24px * var(--ts)); }
   .stage{ height:clamp(240px,42vh,420px); }
-  .syscard__t{ font-size:15px; }
-  .popup{ font-size:14.5px; }
+  .syscard__t{ font-size:calc(15px * var(--ts)); }
+  .popup{ font-size:calc(14.5px * var(--ts)); }
   /* The card body on 03 is behind a tap on a phone, same contract as 02. */
   .card--d .card__btn{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:44px; text-align:left; }
-  .card--d .card__sign{ display:block; font-size:20px; color:var(--muted); line-height:1; }
+  .card--d .card__sign{ display:block; font-size:calc(20px * var(--ts)); color:var(--muted); line-height:1; }
   .card--d .card__c{ display:none; }
   .card--d.open .card__c{ display:block; }
 }
 @media (max-width:400px){
-  .srow__t{ font-size:19px; }
+  .srow__t{ font-size:calc(19px * var(--ts)); }
+}
+
+/* ==========================================================
+   ACCESSIBILITY
+   Israeli Standard 5568, which follows WCAG 2.0 level AA. Three
+   things live here: the skip link, the toolbar, and the display
+   modes the toolbar switches on. Every mode is a class on <html>,
+   so one class name is the whole switch and nothing reaches into
+   the markup above.
+   ========================================================== */
+
+/* ---------- skip link ----------
+   Off screen rather than hidden, so it is in the tab order and a
+   screen reader reads it first. */
+.skip{
+  position:fixed; z-index:70; top:-100px; left:16px;
+  padding:14px 20px; min-height:44px;
+  display:inline-flex; align-items:center;
+  background:var(--ink); color:var(--paper); border-radius:4px;
+  font-size:calc(15px * var(--ts)); font-weight:500;
+  transition:top .2s var(--ease);
+}
+.skip:focus{ top:16px; color:var(--paper); }
+
+/* The statement link in the footer is a tap target like any other. */
+.foot a{ display:inline-flex; align-items:center; min-height:44px; }
+.foot a:hover{ color:var(--accent); }
+
+/* The skip link moves the reading position as well as the scroll, which
+   needs the landmark to be focusable. It is not a control, so it does
+   not draw a ring of its own. */
+main[tabindex="-1"]{ outline:none; }
+
+/* ---------- toolbar ----------
+   Bottom left. The booking pill owns the bottom of a phone screen and
+   the bottom right of a desktop one, so the two never meet. */
+.a11y{ position:fixed; left:16px; bottom:16px; z-index:60; }
+.a11y__fab{
+  display:grid; place-items:center; width:48px; height:48px;
+  border-radius:50%; background:var(--ink); color:var(--paper);
+  border:1px solid var(--ink);
+  transition:background .25s var(--ease), color .25s var(--ease);
+}
+.a11y__fab:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper); }
+.a11y__fab svg{ width:24px; height:24px; display:block; }
+.a11y__panel{
+  position:absolute; left:0; bottom:60px; width:258px;
+  display:flex; flex-direction:column; gap:6px;
+  padding:16px; border:1px solid var(--edge); border-radius:4px;
+  background:var(--paper-raised);
+  box-shadow:0 18px 40px -24px rgba(34,28,23,0.45);
+}
+.a11y__panel[hidden]{ display:none; }
+.a11y__h{
+  font-family:var(--m); font-weight:500; text-transform:uppercase;
+  font-size:calc(10.5px * var(--ts)); letter-spacing:.16em; color:var(--muted);
+  padding-bottom:6px;
+}
+.a11y__b{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; min-height:44px; text-align:left;
+  padding:10px 13px; border:1px solid var(--edge); border-radius:4px;
+  background:var(--paper); color:var(--ink);
+  font-size:calc(14px * var(--ts)); line-height:1.3;
+  transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.a11y__b:hover{ border-color:var(--accent); color:var(--accent); }
+.a11y__b[aria-pressed="true"]{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.a11y__b[aria-pressed="true"]:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper); }
+/* The mark is the state for anyone who cannot tell the two fills apart. */
+.a11y__b::after{ content:''; font-family:var(--m); font-size:calc(13px * var(--ts)); }
+.a11y__b[aria-pressed="true"]::after{ content:'ON'; }
+.a11y__b[aria-pressed="false"]::after{ content:'OFF'; color:var(--muted); }
+.a11y__b--reset{ margin-top:4px; justify-content:center; }
+.a11y__b--reset::after{ content:none; }
+.a11y__lvl{ font-family:var(--m); font-size:calc(12px * var(--ts)); color:inherit; }
+.a11y__link{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-size:calc(13px * var(--ts)); color:var(--body);
+  border-bottom:1px solid var(--edge); align-self:flex-start; padding-bottom:1px;
+}
+.a11y__link:hover{ color:var(--accent); border-color:var(--accent); }
+
+/* ---------- text size ----------
+   Every font size in the sheet is a multiple of --ts, so these three
+   values are the entire control. */
+html.a11y-text-1{ --ts:1.12; }
+html.a11y-text-2{ --ts:1.25; }
+html.a11y-text-3{ --ts:1.4; }
+
+/* ---------- underline every link ---------- */
+html.a11y-underline a{ text-decoration:underline; text-underline-offset:3px; }
+
+/* ---------- stop animation ----------
+   The canvases run on requestAnimationFrame, which no stylesheet can
+   reach, so the script reads this same class and holds their clocks. */
+html.a11y-no-motion{ scroll-behavior:auto; }
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after{
+  animation-duration:.001ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;
+  scroll-behavior:auto !important;
+}
+
+/* ---------- high contrast ----------
+   Black ground, white text, yellow links, white borders. Most of it is
+   the token block restated; the rules below it are the places that carry
+   a colour of their own, including the ones a script writes inline. */
+html.a11y-contrast{
+  --paper:#000000; --paper-raised:#000000; --paper-deep:#000000;
+  --ink:#FFFFFF; --ink-soft:#FFFFFF; --body:#FFFFFF;
+  --muted:#FFFFFF; --faint:#FFFFFF;
+  --accent:#FFFF00; --amber:#FFFF00;
+  --hair:#FFFFFF; --hair-2:#FFFFFF; --hair-3:#FFFFFF;
+  --card-line:#FFFFFF; --accent-line:#FFFF00; --edge:#FFFFFF;
+  --sys1:#FFFF00; --sys2:#FFFF00; --sys3:#FFFF00;
+  background:#000000;
+}
+html.a11y-contrast body,
+html.a11y-contrast .wrap{ background:#000000; color:#FFFFFF; }
+html.a11y-contrast .hdr{ background:#000000; border-bottom:1px solid #FFFFFF; }
+html.a11y-contrast ::selection{ background:#FFFF00; color:#000000; }
+html.a11y-contrast a{ color:#FFFF00; }
+html.a11y-contrast h1, html.a11y-contrast h2, html.a11y-contrast h3,
+html.a11y-contrast h4, html.a11y-contrast p, html.a11y-contrast span,
+html.a11y-contrast .client, html.a11y-contrast .srow,
+html.a11y-contrast .field input, html.a11y-contrast .field textarea{ color:#FFFFFF; }
+html.a11y-contrast em.acc, html.a11y-contrast .acc,
+html.a11y-contrast .eyebrow b, html.a11y-contrast .card__e,
+html.a11y-contrast .foot i, html.a11y-contrast .wordmark i{ color:#FFFF00; }
+html.a11y-contrast .wordmark u, html.a11y-contrast .risk__sq,
+html.a11y-contrast .sent__sq, html.a11y-contrast .hero__rule,
+html.a11y-contrast .scroll span.r{ background:#FFFF00; }
+/* Buttons keep yellow on black with a white edge, so a link is still the
+   only yellow on a dark ground and a control is still a shape. */
+html.a11y-contrast .btn, html.a11y-contrast .mcta,
+html.a11y-contrast .nav__cta, html.a11y-contrast .exit,
+html.a11y-contrast .chip, html.a11y-contrast .a11y__b,
+html.a11y-contrast .a11y__fab, html.a11y-contrast .skip{
+  background:#000000; color:#FFFF00; border:1px solid #FFFFFF;
+}
+html.a11y-contrast .tag, html.a11y-contrast .pill{
+  background:#000000; color:#FFFFFF; border:1px solid #FFFFFF;
+}
+html.a11y-contrast .chip.on,
+html.a11y-contrast .a11y__b[aria-pressed="true"]{ background:#FFFF00; color:#000000; border-color:#FFFF00; }
+html.a11y-contrast .a11y__b[aria-pressed="false"]::after{ color:#FFFF00; }
+html.a11y-contrast .exit__c{ background:#FFFF00; color:#000000; }
+html.a11y-contrast .card, html.a11y-contrast .risk,
+html.a11y-contrast .a11y__panel, html.a11y-contrast .popup,
+html.a11y-contrast .syscard{
+  background:#000000 !important; border-color:#FFFFFF !important;
+  box-shadow:none !important; color:#FFFFFF !important;
+}
+html.a11y-contrast .syscard__i{ color:#FFFF00 !important; }
+html.a11y-contrast .foot{ border-top-color:#FFFFFF; }
+html.a11y-contrast .field input, html.a11y-contrast .field textarea{ border-bottom-color:#FFFFFF; }
+html.a11y-contrast .field input::placeholder,
+html.a11y-contrast .field textarea::placeholder{ color:#FFFFFF; }
+html.a11y-contrast :focus-visible{ outline:3px solid #FFFF00; outline-offset:2px; }
+/* The two networks are decoration drawn in ink on paper. On a black ground
+   they say nothing, so they come out rather than being recoloured. */
+html.a11y-contrast canvas{ display:none !important; }
+
+@media (max-width:760px){
+  /* The booking bar sits at the bottom of a phone screen, so the toolbar
+     stands above it rather than under it. */
+  .a11y{ left:14px; bottom:74px; }
+  .a11y__panel{ width:min(258px, calc(100vw - 48px)); }
 }
 </style>
+<!-- The saved accessibility choices, applied before the first paint so the
+     page never shows itself unadjusted and then correct it. -->
+<script>
+(function(){
+  try{
+    var r = document.documentElement, g = function(k){ return localStorage.getItem('a11y:' + k); };
+    if(g('contrast'))  r.classList.add('a11y-contrast');
+    if(g('underline')) r.classList.add('a11y-underline');
+    if(g('motion'))    r.classList.add('a11y-no-motion');
+    var t = parseInt(g('text'), 10);
+    if(t >= 1 && t <= 3) r.classList.add('a11y-text-' + t);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
 
 <header class="hdr">
@@ -478,6 +675,8 @@ p{ margin:0; text-wrap:pretty; }
     <a class="nav__cta" href="#contact">Book the free session</a>
   </nav>
 </header>
+
+<main id="main" tabindex="-1">
 
 <!-- HERO -->
 <section id="top">
@@ -631,9 +830,11 @@ p{ margin:0; text-wrap:pretty; }
   </div>
   <div class="foot">
     <span>SYNE<i>CURA</i> &middot; CUSTOM SYSTEMS FOR OPERATIONS</span>
-    <span>&copy; 2026</span>
+    <span><a href="/accessibility/">ACCESSIBILITY</a> &middot; &copy; 2026</span>
   </div>
 </section>
+
+</main>
 
 </div>
 
@@ -651,10 +852,42 @@ p{ margin:0; text-wrap:pretty; }
   <div class="syslist" id="syslist"></div>
 </div>
 
+<!-- ACCESSIBILITY TOOLBAR
+     Bottom left, clear of the booking pill. Every switch is a class on
+     <html> and a line in localStorage, so a choice survives the next page. -->
+<div class="a11y">
+  <button class="a11y__fab" id="a11y-fab" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="4.2" r="1.9" fill="currentColor" stroke="none"></circle>
+      <path d="M4.4 8.2h15.2"></path>
+      <path d="M12 8.2v6"></path>
+      <path d="M12 14.2 9.2 21"></path>
+      <path d="M12 14.2 14.8 21"></path>
+    </svg>
+  </button>
+  <div class="a11y__panel" id="a11y-panel" role="group" aria-labelledby="a11y-h" hidden>
+    <p class="a11y__h" id="a11y-h">Accessibility</p>
+    <button class="a11y__b" type="button" data-a11y="text" aria-pressed="false">
+      <span>Increase text size</span><span class="a11y__lvl" id="a11y-lvl" aria-hidden="true"></span>
+    </button>
+    <button class="a11y__b" type="button" data-a11y="contrast" aria-pressed="false"><span>High contrast</span></button>
+    <button class="a11y__b" type="button" data-a11y="underline" aria-pressed="false"><span>Underline all links</span></button>
+    <button class="a11y__b" type="button" data-a11y="motion" aria-pressed="false"><span>Stop animations</span></button>
+    <button class="a11y__b a11y__b--reset" type="button" data-a11y="reset"><span>Reset all</span></button>
+    <a class="a11y__link" href="/accessibility/">Accessibility statement</a>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
-var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+/* The toolbar's stop animations switch is a second source of the same
+   signal. Both arrive through one object, so every loop that already
+   reads reduce.matches honours the switch without being touched. */
+var reduce = { get matches(){
+  return reduceMQ.matches || document.documentElement.classList.contains('a11y-no-motion');
+} };
 var isPhone = function(){ return innerWidth <= 760; };
 
 /* ============================================================
@@ -679,6 +912,9 @@ var SERVICES = [
     sys:[ { t:'Multi-Entity Expense Agent', d:'Captures and classifies expenses across multiple entities in parallel, with recurring-cost monitoring and anomaly detection.' }, { t:'Automated VAT & Revenue Reporting Agent', d:'Generates monthly and bi-monthly VAT filings with revenue, period-over-period deltas and tax liability, reconciling receivables to surface unbilled revenue.' } ] }
 ];
 var SYS_COLOURS = ['#B4562F','#D0A05C','#C2703A'];
+/* The same three hues darkened until each clears 4.5:1 on a raised card,
+   for the index and the stripe that say which system a card is. */
+var SYS_TEXT = ['#A9502B','#8E6326','#A05C2F'];
 function hexAlpha(hex, a){
   var n = parseInt(hex.slice(1), 16);
   return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
@@ -1318,8 +1554,9 @@ function buildDom(svc){
     var card = document.createElement('article');
     card.className = 'syscard';
     card.style.color = col;
+    card.style.setProperty('--sys-text', SYS_TEXT[n % 3]);
     card.style.borderColor = hexAlpha(col, 0.55);
-    card.style.borderLeftColor = col;
+    card.style.borderLeftColor = SYS_TEXT[n % 3];
     card.innerHTML = '<span class="syscard__row"><h4 class="syscard__t"></h4><span class="syscard__i"></span></span>';
     card.querySelector('.syscard__i').textContent = 'S' + ('0' + (n+1));
     card.querySelector('.syscard__t').textContent = name.t;
@@ -1603,6 +1840,99 @@ addEventListener('resize', function(){
 
 window.__syn = { layout:layout, open:openOverlay, close:closeOverlay, page:showPanel,
                  net:net, stage:stage, hover:hoverSys, follow:follow };
+})();
+</script>
+<script>
+/* ============================================================
+   ACCESSIBILITY TOOLBAR
+   Four switches and a reset. Each one is a class on <html> and a key in
+   localStorage. The classes are applied before this runs, by the inline
+   script in <head>, so a reload does not flash the unadjusted page.
+   ============================================================ */
+(function(){
+  var root = document.documentElement;
+  var fab = document.getElementById('a11y-fab');
+  var panel = document.getElementById('a11y-panel');
+  if(!fab || !panel) return;
+  var lvlOut = document.getElementById('a11y-lvl');
+  var STEPS = 3;
+
+  function read(k){ try{ return localStorage.getItem('a11y:' + k); }catch(e){ return null; } }
+  function write(k, v){
+    try{
+      if(v === null) localStorage.removeItem('a11y:' + k);
+      else localStorage.setItem('a11y:' + k, v);
+    }catch(e){}
+  }
+
+  var SWITCHES = {
+    contrast:  'a11y-contrast',
+    underline: 'a11y-underline',
+    motion:    'a11y-no-motion'
+  };
+
+  function textStep(){
+    for(var i = 1; i <= STEPS; i++){
+      if(root.classList.contains('a11y-text-' + i)) return i;
+    }
+    return 0;
+  }
+  function setTextStep(n){
+    for(var i = 1; i <= STEPS; i++) root.classList.toggle('a11y-text-' + i, i === n);
+    write('text', n ? String(n) : null);
+  }
+
+  function paint(){
+    var step = textStep();
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-a11y]'), function(b){
+      var k = b.dataset.a11y;
+      if(k === 'reset') return;
+      var on = k === 'text' ? step > 0 : root.classList.contains(SWITCHES[k]);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(lvlOut) lvlOut.textContent = step ? step + '/' + STEPS : '';
+    /* Said out loud, because the number beside the button is hidden from
+       anyone who is listening rather than looking. */
+    var tb = panel.querySelector('[data-a11y="text"] span');
+    if(tb) tb.textContent = step ? 'Increase text size, step ' + step + ' of ' + STEPS : 'Increase text size';
+  }
+
+  panel.addEventListener('click', function(e){
+    var b = e.target.closest('[data-a11y]');
+    if(!b) return;
+    var k = b.dataset.a11y;
+    if(k === 'text'){
+      setTextStep((textStep() + 1) % (STEPS + 1));
+    }else if(k === 'reset'){
+      setTextStep(0);
+      Object.keys(SWITCHES).forEach(function(key){
+        root.classList.remove(SWITCHES[key]);
+        write(key, null);
+      });
+    }else{
+      var on = root.classList.toggle(SWITCHES[k]);
+      write(k, on ? '1' : null);
+    }
+    paint();
+  });
+
+  function open(yes){
+    panel.hidden = !yes;
+    fab.setAttribute('aria-expanded', yes ? 'true' : 'false');
+  }
+  fab.addEventListener('click', function(){ open(panel.hidden); });
+  /* Escape closes it, and a click anywhere else does too, but not a click
+     that lands inside the panel or on the button that opened it. */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !panel.hidden){ open(false); fab.focus(); }
+  });
+  document.addEventListener('click', function(e){
+    if(panel.hidden) return;
+    if(panel.contains(e.target) || fab.contains(e.target)) return;
+    open(false);
+  });
+
+  paint();
 })();
 </script>
 </body>

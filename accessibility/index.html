@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility statement, Synecura</title>
+<meta name="description" content="How synecura.com meets Israeli Standard 5568, what the accessibility toolbar does, the gaps we know about, and who to contact.">
+<link rel="canonical" href="https://synecura.com/accessibility/">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F2EB">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EB;
+  --paper-raised:#FBF8F3;
+  --paper-deep:#EFE9DF;
+  --ink:#221C17;
+  --ink-soft:#4A4038;
+  --body:#6E6359;
+  --muted:#6F655C;
+  --faint:#776B60;
+  --accent:#9B4A32;
+  --hair:rgba(34,28,23,0.10);
+  --edge:rgba(34,28,23,0.52);
+  --f:"Archivo",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --m:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad-x:clamp(24px,5.6vw,96px);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --ts:1;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ background:var(--paper); }
+body{
+  margin:0; background:var(--paper); color:var(--body);
+  font-family:var(--f); font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  padding:clamp(28px,5vh,56px) var(--pad-x) clamp(48px,8vh,96px);
+}
+::selection{ background:var(--accent); color:var(--paper); }
+a{ color:var(--accent); text-decoration:underline; text-underline-offset:3px; transition:color .2s var(--ease); }
+a:hover{ color:var(--ink); }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+.wordmark{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-size:calc(22px * var(--ts)); font-weight:600; letter-spacing:-.04em;
+  color:var(--ink); text-decoration:none;
+}
+.wordmark:hover{ color:var(--ink); }
+.wordmark i{ font-style:normal; color:var(--accent); }
+.wordmark u{
+  text-decoration:none; display:block;
+  width:.27em; height:.27em; margin-left:.12em; border-radius:2px; background:var(--accent);
+}
+
+main{ max-width:72ch; margin-top:clamp(40px,7vh,80px); }
+.eyebrow{
+  font-family:var(--m); font-weight:500; text-transform:uppercase;
+  font-size:calc(11.5px * var(--ts)); letter-spacing:.16em; color:var(--muted);
+}
+h1{
+  margin:14px 0 0; font-weight:300; color:var(--ink); text-wrap:balance;
+  font-size:calc(clamp(32px,4.4vw,58px) * var(--ts)); line-height:1.06; letter-spacing:-.04em;
+}
+h2{
+  margin:clamp(40px,6vh,64px) 0 0; font-weight:400; color:var(--ink);
+  font-size:calc(clamp(20px,1.9vw,26px) * var(--ts)); line-height:1.25; letter-spacing:-.025em;
+}
+h3{
+  margin:clamp(22px,3vh,30px) 0 0; font-weight:500; color:var(--ink);
+  font-size:calc(clamp(15.5px,1.3vw,17px) * var(--ts)); line-height:1.35;
+}
+p{ margin:14px 0 0; font-size:calc(clamp(15.5px,1.2vw,17px) * var(--ts)); line-height:1.7; text-wrap:pretty; }
+ul{ margin:14px 0 0; padding-left:1.1em; }
+li{ margin-top:8px; font-size:calc(clamp(15.5px,1.2vw,17px) * var(--ts)); line-height:1.65; }
+.lead{ color:var(--ink-soft); font-size:calc(clamp(16.5px,1.4vw,19px) * var(--ts)); }
+.rule{ height:1px; background:var(--hair); border:0; margin:clamp(40px,6vh,64px) 0 0; }
+
+.box{
+  margin-top:20px; padding:clamp(20px,3vh,28px) clamp(20px,2.4vw,30px);
+  border:1px solid var(--hair); border-radius:4px; background:var(--paper-raised);
+}
+.box p:first-child{ margin-top:0; }
+.box--note{ background:var(--paper-deep); border-color:var(--edge); }
+.contact{ margin:14px 0 0; font-size:calc(clamp(15.5px,1.2vw,17px) * var(--ts)); line-height:1.9; }
+.contact dt{
+  font-family:var(--m); font-weight:500; text-transform:uppercase;
+  font-size:calc(10.5px * var(--ts)); letter-spacing:.14em; color:var(--muted);
+  margin-top:14px;
+}
+.contact dd{ margin:2px 0 0; color:var(--ink); }
+.contact dd a{ overflow-wrap:anywhere; }
+.he{ direction:rtl; unicode-bidi:isolate; }
+.updated{
+  margin-top:clamp(40px,6vh,64px); padding-top:22px; border-top:1px solid var(--hair);
+  font-family:var(--m); font-weight:500; text-transform:uppercase;
+  font-size:calc(11px * var(--ts)); letter-spacing:.15em; color:var(--muted);
+}
+.back{
+  display:inline-flex; align-items:center; gap:10px; min-height:44px; margin-top:28px;
+  padding:14px 22px; border-radius:999px; background:var(--ink); color:var(--paper);
+  font-size:calc(15px * var(--ts)); font-weight:500; text-decoration:none;
+  transition:background .25s var(--ease);
+}
+.back:hover{ background:var(--accent); color:var(--paper); }
+
+/* ==========================================================
+   ACCESSIBILITY
+   The same skip link, toolbar and display modes as the rest of
+   the site. Every mode is a class on <html>.
+   ========================================================== */
+.skip{
+  position:fixed; z-index:70; top:-100px; left:16px;
+  padding:14px 20px; min-height:44px;
+  display:inline-flex; align-items:center;
+  background:var(--ink); color:var(--paper); border-radius:4px;
+  font-size:calc(15px * var(--ts)); font-weight:500; text-decoration:none;
+  transition:top .2s var(--ease);
+}
+.skip:focus{ top:16px; color:var(--paper); }
+
+/* The skip link moves the reading position as well as the scroll, which
+   needs the landmark to be focusable. It is not a control, so it does
+   not draw a ring of its own. */
+main[tabindex="-1"]{ outline:none; }
+
+.a11y{ position:fixed; left:16px; bottom:16px; z-index:60; }
+.a11y__fab{
+  display:grid; place-items:center; width:48px; height:48px;
+  border-radius:50%; background:var(--ink); color:var(--paper);
+  border:1px solid var(--ink);
+  transition:background .25s var(--ease), color .25s var(--ease);
+}
+.a11y__fab:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper); }
+.a11y__fab svg{ width:24px; height:24px; display:block; }
+.a11y__panel{
+  position:absolute; left:0; bottom:60px; width:258px;
+  display:flex; flex-direction:column; gap:6px;
+  padding:16px; border:1px solid var(--edge); border-radius:4px;
+  background:var(--paper-raised);
+  box-shadow:0 18px 40px -24px rgba(34,28,23,0.45);
+}
+.a11y__panel[hidden]{ display:none; }
+.a11y__h{
+  margin:0; font-family:var(--m); font-weight:500; text-transform:uppercase;
+  font-size:calc(10.5px * var(--ts)); letter-spacing:.16em; color:var(--muted);
+  padding-bottom:6px;
+}
+.a11y__b{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; min-height:44px; text-align:left;
+  padding:10px 13px; border:1px solid var(--edge); border-radius:4px;
+  background:var(--paper); color:var(--ink);
+  font-size:calc(14px * var(--ts)); line-height:1.3;
+  transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.a11y__b:hover{ border-color:var(--accent); color:var(--accent); }
+.a11y__b[aria-pressed="true"]{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.a11y__b[aria-pressed="true"]:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper); }
+.a11y__b::after{ content:''; font-family:var(--m); font-size:calc(13px * var(--ts)); }
+.a11y__b[aria-pressed="true"]::after{ content:'ON'; }
+.a11y__b[aria-pressed="false"]::after{ content:'OFF'; color:var(--muted); }
+.a11y__b--reset{ margin-top:4px; justify-content:center; }
+.a11y__b--reset::after{ content:none; }
+.a11y__lvl{ font-family:var(--m); font-size:calc(12px * var(--ts)); color:inherit; }
+.a11y__link{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-size:calc(13px * var(--ts)); color:var(--body); text-decoration:none;
+  border-bottom:1px solid var(--edge); align-self:flex-start; padding-bottom:1px;
+}
+.a11y__link:hover{ color:var(--accent); border-color:var(--accent); }
+
+html.a11y-text-1{ --ts:1.12; }
+html.a11y-text-2{ --ts:1.25; }
+html.a11y-text-3{ --ts:1.4; }
+html.a11y-underline a{ text-decoration:underline; text-underline-offset:3px; }
+html.a11y-no-motion{ scroll-behavior:auto; }
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after{
+  animation-duration:.001ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;
+  scroll-behavior:auto !important;
+}
+html.a11y-contrast{
+  --paper:#000000; --paper-raised:#000000; --paper-deep:#000000;
+  --ink:#FFFFFF; --ink-soft:#FFFFFF; --body:#FFFFFF;
+  --muted:#FFFFFF; --faint:#FFFFFF;
+  --accent:#FFFF00; --hair:#FFFFFF; --edge:#FFFFFF;
+  background:#000000;
+}
+html.a11y-contrast body{ background:#000000; color:#FFFFFF; }
+html.a11y-contrast ::selection{ background:#FFFF00; color:#000000; }
+html.a11y-contrast a{ color:#FFFF00; }
+html.a11y-contrast h1, html.a11y-contrast h2, html.a11y-contrast h3,
+html.a11y-contrast p, html.a11y-contrast li, html.a11y-contrast dd{ color:#FFFFFF; }
+html.a11y-contrast .wordmark i{ color:#FFFF00; }
+html.a11y-contrast .wordmark u{ background:#FFFF00; }
+html.a11y-contrast .box, html.a11y-contrast .a11y__panel{
+  background:#000000; border-color:#FFFFFF; box-shadow:none;
+}
+html.a11y-contrast .back, html.a11y-contrast .skip,
+html.a11y-contrast .a11y__b, html.a11y-contrast .a11y__fab{
+  background:#000000; color:#FFFF00; border:1px solid #FFFFFF;
+}
+html.a11y-contrast .a11y__b[aria-pressed="true"]{ background:#FFFF00; color:#000000; border-color:#FFFF00; }
+html.a11y-contrast .a11y__b[aria-pressed="false"]::after{ color:#FFFF00; }
+html.a11y-contrast :focus-visible{ outline:3px solid #FFFF00; outline-offset:2px; }
+
+@media (max-width:760px){
+  :root{ --pad-x:20px; }
+  .a11y{ left:14px; bottom:16px; }
+  .a11y__panel{ width:min(258px, calc(100vw - 48px)); }
+}
+</style>
+<!-- The saved accessibility choices, applied before the first paint so the
+     page never shows itself unadjusted and then correct it. -->
+<script>
+(function(){
+  try{
+    var r = document.documentElement, g = function(k){ return localStorage.getItem('a11y:' + k); };
+    if(g('contrast'))  r.classList.add('a11y-contrast');
+    if(g('underline')) r.classList.add('a11y-underline');
+    if(g('motion'))    r.classList.add('a11y-no-motion');
+    var t = parseInt(g('text'), 10);
+    if(t >= 1 && t <= 3) r.classList.add('a11y-text-' + t);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<a class="wordmark" href="/" aria-label="Synecura, back to the site"><span>Syne</span><i>cura</i><u></u></a>
+
+<main id="main" tabindex="-1">
+  <p class="eyebrow">Accessibility</p>
+  <h1>Accessibility statement</h1>
+  <p class="lead">Synecura wants every part of this site to be usable by everyone, including people who browse with a keyboard, a screen reader, a screen magnifier or a high contrast display.</p>
+
+  <h2>The standard this site is built to</h2>
+  <p>This site is built to meet the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, and Israeli Standard 5568, which follows the Web Content Accessibility Guidelines (WCAG) 2.0 at level AA.</p>
+  <p class="he" lang="he">תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ותקן ישראלי 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+  <p>The statement covers <a href="https://synecura.com/">synecura.com</a>, this page, and the confirmation page a visitor reaches after sending the contact form.</p>
+
+  <h2>What has been done</h2>
+  <ul>
+    <li>Every text and background colour pair on the site has been measured. Body text and headings meet or exceed the 4.5:1 contrast ratio the standard asks for at this text size, and the borders of buttons, form fields and other controls meet 3:1 against the surface behind them.</li>
+    <li>The whole site can be operated with a keyboard alone. A skip link is the first thing in the tab order, and whatever holds keyboard focus is outlined.</li>
+    <li>Every form field has a label of its own that is always visible, and focus is shown with an outline rather than a change of colour alone.</li>
+    <li>Page structure uses real headings and landmarks, so a screen reader can move through a page by section.</li>
+    <li>The two background animations are decoration. They carry no information, they are hidden from screen readers, and they stop when a visitor asks a browser for reduced motion or uses the toolbar switch below.</li>
+    <li>There are no images of text on the site, and no image carries information that is not also in the text beside it.</li>
+  </ul>
+
+  <h2>The accessibility toolbar</h2>
+  <p>Every page carries a round button in the bottom left corner. It opens a panel with five controls, and a choice stays set for your next visit on the same browser.</p>
+  <ul>
+    <li><b>Increase text size.</b> Three steps, up to 140 percent of the usual size. Press it again to step up and once more to return to normal.</li>
+    <li><b>High contrast.</b> Switches the whole site to a black background with white text and yellow links.</li>
+    <li><b>Underline all links.</b> Underlines every link, so a link is never identified by colour alone.</li>
+    <li><b>Stop animations.</b> Holds the background animations still and removes every transition.</li>
+    <li><b>Reset all.</b> Returns everything to the way the site arrives.</li>
+  </ul>
+  <p>The toolbar is built into the site itself. It is not a third party service, it sets no cookie, and it sends nothing anywhere: your choices are kept in your own browser and nowhere else.</p>
+
+  <h2>What is not yet done</h2>
+  <p>These are the gaps we know about. They are listed here rather than left to be discovered.</p>
+  <ul>
+    <li>The accessibility coordinator currently takes enquiries by email only. A telephone route is being added.</li>
+    <li>This site has not been audited by a certified accessibility auditor. The work described above is a good-faith effort measured against the standard, not a certified compliance guarantee.</li>
+    <li>The site has been tested with a keyboard and with browser accessibility tooling, but not against every combination of screen reader, browser and operating system.</li>
+    <li>This statement is published in English, which is the language of the rest of the site. A Hebrew version is not yet published.</li>
+    <li>There is no video or audio on the site at present, so nothing needs captions or a transcript today. If video or audio is added, it will need captions and a transcript, and the captioning requirement in particular is one a certified auditor should confirm.</li>
+    <li>Three earlier design copies of the site remain on the server for reference. They are linked from nowhere, excluded from search engines, and have not been brought up to this standard.</li>
+    <li>The booking button is not yet connected to a booking system. Until it is, use the contact form or the email address below.</li>
+  </ul>
+
+  <h2>Who to contact</h2>
+  <p>If you meet a part of this site you cannot use, tell us and we will fix it. Please say which page you were on, what you were trying to do, and what got in the way, along with the browser and any assistive technology you use.</p>
+  <div class="box">
+    <h3>Accessibility coordinator</h3>
+    <dl class="contact">
+      <dt>Name</dt>
+      <dd>Liav Chanoch</dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:info@synecura.com">info@synecura.com</a></dd>
+      <dt>Or</dt>
+      <dd><a href="https://synecura.com/#contact">the contact form on the home page</a></dd>
+    </dl>
+  </div>
+
+  <h2>If we do not resolve it</h2>
+  <p>If you contact the coordinator and the matter is not put right, you can take it to the Commission for Equal Rights of Persons with Disabilities at the Ministry of Justice.</p>
+  <div class="box">
+    <h3 class="he" lang="he">נציבות שוויון זכויות לאנשים עם מוגבלות, משרד המשפטים</h3>
+    <dl class="contact">
+      <dt>Telephone</dt>
+      <dd>*6763 (Sunday to Thursday, 08:00 to 16:00)</dd>
+      <dt>From abroad</dt>
+      <dd><a href="tel:+97286831675">972-8-6831675</a></dd>
+      <dt>Email</dt>
+      <dd><a href="mailto:pniotnez@justice.gov.il">pniotnez@justice.gov.il</a></dd>
+      <dt>Online form</dt>
+      <dd><a href="https://govforms.gov.il/mw/forms/PublicQueries@justice.gov.il">govforms.gov.il public enquiries form</a></dd>
+      <dt>Fax</dt>
+      <dd>02-6462881</dd>
+      <dt>Post</dt>
+      <dd class="he" lang="he">ת"ד 34255, סניף שטנר, ירושלים 9134100</dd>
+    </dl>
+    <p>These details were taken from the commission's own service page on gov.il and checked on 29 December 2026.</p>
+  </div>
+
+  <div class="box box--note">
+    <p>A note on what this statement is. It describes a good-faith effort to meet Israeli Standard 5568, measured pair by pair and tested by keyboard. It is not legal certification. Only a certified accessibility auditor, in Hebrew a <span class="he" lang="he">בודק נגישות מוסמך</span>, can give a real compliance guarantee, and an audit is the right next step before relying on this statement in any formal setting.</p>
+  </div>
+
+  <p class="updated">Last updated 29 December 2026</p>
+
+  <a class="back" href="/">Back to the site</a>
+</main>
+
+<!-- ACCESSIBILITY TOOLBAR
+     Bottom left, clear of the booking pill. Every switch is a class on
+     <html> and a line in localStorage, so a choice survives the next page. -->
+<div class="a11y">
+  <button class="a11y__fab" id="a11y-fab" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="4.2" r="1.9" fill="currentColor" stroke="none"></circle>
+      <path d="M4.4 8.2h15.2"></path>
+      <path d="M12 8.2v6"></path>
+      <path d="M12 14.2 9.2 21"></path>
+      <path d="M12 14.2 14.8 21"></path>
+    </svg>
+  </button>
+  <div class="a11y__panel" id="a11y-panel" role="group" aria-labelledby="a11y-h" hidden>
+    <p class="a11y__h" id="a11y-h">Accessibility</p>
+    <button class="a11y__b" type="button" data-a11y="text" aria-pressed="false">
+      <span>Increase text size</span><span class="a11y__lvl" id="a11y-lvl" aria-hidden="true"></span>
+    </button>
+    <button class="a11y__b" type="button" data-a11y="contrast" aria-pressed="false"><span>High contrast</span></button>
+    <button class="a11y__b" type="button" data-a11y="underline" aria-pressed="false"><span>Underline all links</span></button>
+    <button class="a11y__b" type="button" data-a11y="motion" aria-pressed="false"><span>Stop animations</span></button>
+    <button class="a11y__b a11y__b--reset" type="button" data-a11y="reset"><span>Reset all</span></button>
+  </div>
+</div>
+
+<script>
+
+/* ============================================================
+   ACCESSIBILITY TOOLBAR
+   Four switches and a reset. Each one is a class on <html> and a key in
+   localStorage. The classes are applied before this runs, by the inline
+   script in <head>, so a reload does not flash the unadjusted page.
+   ============================================================ */
+(function(){
+  var root = document.documentElement;
+  var fab = document.getElementById('a11y-fab');
+  var panel = document.getElementById('a11y-panel');
+  if(!fab || !panel) return;
+  var lvlOut = document.getElementById('a11y-lvl');
+  var STEPS = 3;
+
+  function read(k){ try{ return localStorage.getItem('a11y:' + k); }catch(e){ return null; } }
+  function write(k, v){
+    try{
+      if(v === null) localStorage.removeItem('a11y:' + k);
+      else localStorage.setItem('a11y:' + k, v);
+    }catch(e){}
+  }
+
+  var SWITCHES = {
+    contrast:  'a11y-contrast',
+    underline: 'a11y-underline',
+    motion:    'a11y-no-motion'
+  };
+
+  function textStep(){
+    for(var i = 1; i <= STEPS; i++){
+      if(root.classList.contains('a11y-text-' + i)) return i;
+    }
+    return 0;
+  }
+  function setTextStep(n){
+    for(var i = 1; i <= STEPS; i++) root.classList.toggle('a11y-text-' + i, i === n);
+    write('text', n ? String(n) : null);
+  }
+
+  function paint(){
+    var step = textStep();
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-a11y]'), function(b){
+      var k = b.dataset.a11y;
+      if(k === 'reset') return;
+      var on = k === 'text' ? step > 0 : root.classList.contains(SWITCHES[k]);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(lvlOut) lvlOut.textContent = step ? step + '/' + STEPS : '';
+    /* Said out loud, because the number beside the button is hidden from
+       anyone who is listening rather than looking. */
+    var tb = panel.querySelector('[data-a11y="text"] span');
+    if(tb) tb.textContent = step ? 'Increase text size, step ' + step + ' of ' + STEPS : 'Increase text size';
+  }
+
+  panel.addEventListener('click', function(e){
+    var b = e.target.closest('[data-a11y]');
+    if(!b) return;
+    var k = b.dataset.a11y;
+    if(k === 'text'){
+      setTextStep((textStep() + 1) % (STEPS + 1));
+    }else if(k === 'reset'){
+      setTextStep(0);
+      Object.keys(SWITCHES).forEach(function(key){
+        root.classList.remove(SWITCHES[key]);
+        write(key, null);
+      });
+    }else{
+      var on = root.classList.toggle(SWITCHES[k]);
+      write(k, on ? '1' : null);
+    }
+    paint();
+  });
+
+  function open(yes){
+    panel.hidden = !yes;
+    fab.setAttribute('aria-expanded', yes ? 'true' : 'false');
+  }
+  fab.addEventListener('click', function(){ open(panel.hidden); });
+  /* Escape closes it, and a click anywhere else does too, but not a click
+     that lands inside the panel or on the button that opened it. */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !panel.hidden){ open(false); fab.focus(); }
+  });
+  document.addEventListener('click', function(e){
+    if(panel.hidden) return;
+    if(panel.contains(e.target) || fab.contains(e.target)) return;
+    open(false);
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

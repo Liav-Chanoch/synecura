@@ -29,14 +29,23 @@
   --body:#CBBFB0;
   --dim:#948779;
   --accent:#9B4A32;
+  /* The brand accent is tuned for ink on paper. On the dark shell it
+     reaches 2.80:1, so accent coloured TEXT uses a lifted one and the
+     button keeps the original as a background. */
+  --accent-text:#C87056;
   --accent-hi:#B25940;
+  --accent-lo:#7F3C28;
   --amber:#CE8A52;
   --hair:rgba(239,231,218,0.10);
+  --edge:rgba(239,231,218,0.42);
   --f:"Archivo",system-ui,-apple-system,sans-serif;
   --m:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --pad-x:clamp(34px,5.6vw,92px);
   --ease:cubic-bezier(.4,0,.2,1);
   --exp:cubic-bezier(.16,1,.3,1);
+  /* Turned by the accessibility toolbar. Every font size is a multiple
+     of it, so one value moves the whole scale and nothing else. */
+  --ts:1;
 }
 *,*::before,*::after{ box-sizing:border-box; }
 html{ background:var(--shell); }
@@ -63,10 +72,10 @@ body > *:not(#net){ position:relative; z-index:1; }
 
 .wordmark{
   font-weight:600; letter-spacing:-.045em; line-height:1;
-  font-size:clamp(30px,3.4vw,44px); color:var(--ink); white-space:nowrap;
+  font-size:calc(clamp(30px,3.4vw,44px) * var(--ts)); color:var(--ink); white-space:nowrap;
   align-self:flex-start;
 }
-.wordmark i{ font-style:normal; color:var(--accent); }
+.wordmark i{ font-style:normal; color:var(--accent-text); }
 .wordmark u{
   text-decoration:none; display:inline-block;
   width:.27em; height:.27em; background:var(--accent); margin-left:.12em;
@@ -85,15 +94,15 @@ main{
 }
 .mono{
   font-family:var(--m); font-weight:500; text-transform:uppercase;
-  font-size:11px; letter-spacing:.14em; color:var(--dim);
+  font-size:calc(11px * var(--ts)); letter-spacing:.14em; color:var(--dim);
 }
 h1{
   margin:0; font-weight:600; color:var(--ink); text-wrap:balance;
-  font-size:clamp(33px,min(4.4vw,8svh),72px); line-height:1.02; letter-spacing:-.042em;
+  font-size:calc(clamp(33px,min(4.4vw,8svh),72px) * var(--ts)); line-height:1.02; letter-spacing:-.042em;
 }
 .lead{
   margin:0; color:var(--body); text-wrap:pretty;
-  font-size:clamp(15px,min(1.45vw,2.9svh),25px); line-height:1.58;
+  font-size:calc(clamp(15px,min(1.45vw,2.9svh),25px) * var(--ts)); line-height:1.58;
   /* An address has nowhere to hyphenate, so a long one would run off a phone. */
   overflow-wrap:anywhere;
 }
@@ -101,18 +110,18 @@ h1{
 
 .cta{
   display:inline-flex; align-items:center; gap:.7em; align-self:flex-start;
-  background:var(--accent); color:var(--shell); border-radius:2px;
-  padding:14px 22px; min-height:44px; font-weight:500; font-size:15px;
+  background:var(--accent); color:var(--ink); border-radius:2px;
+  padding:14px 22px; min-height:44px; font-weight:500; font-size:calc(15px * var(--ts));
   transition:background .3s var(--ease), transform .3s var(--ease);
 }
-.cta:hover{ background:var(--accent-hi); color:var(--shell); transform:translateY(-2px); }
-.cta__sq{ width:8px; height:8px; background:var(--shell); }
+.cta:hover{ background:var(--accent-lo); color:var(--ink); transform:translateY(-2px); }
+.cta__sq{ width:8px; height:8px; background:var(--ink); }
 
 .foot{
   padding-top:clamp(14px,2.2svh,26px); border-top:1px solid var(--hair);
   display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;
 }
-.foot i{ font-style:normal; color:var(--accent); }
+.foot i{ font-style:normal; color:var(--accent-text); }
 
 @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion: no-preference){
@@ -127,19 +136,151 @@ h1{
      drops back far enough to stay out of the text's way. */
   #net{ width:100%; opacity:.42; }
   main{ max-width:none; }
-  h1{ font-size:34px; }
-  .lead{ font-size:16.5px; line-height:1.45; }
-  .wordmark{ font-size:30px; }
+  h1{ font-size:calc(34px * var(--ts)); }
+  .lead{ font-size:calc(16.5px * var(--ts)); line-height:1.45; }
+  .wordmark{ font-size:calc(30px * var(--ts)); }
 }
+
+/* ==========================================================
+   ACCESSIBILITY
+   The same skip link, toolbar and display modes as the rest of
+   the site, on this page's dark palette. Every mode is a class
+   on <html>, and the switches are shared through localStorage,
+   so a choice made on the home page arrives here already set.
+   ========================================================== */
+.skip{
+  position:fixed; z-index:70; top:-100px; left:16px;
+  padding:14px 20px; min-height:44px;
+  display:inline-flex; align-items:center;
+  background:var(--ink); color:var(--shell); border-radius:2px;
+  font-size:calc(15px * var(--ts)); font-weight:500;
+  transition:top .2s var(--ease);
+}
+.skip:focus{ top:16px; color:var(--shell); }
+
+/* The statement link in the footer is a tap target like any other. */
+.foot a{ display:inline-flex; align-items:center; min-height:44px; }
+.foot a:hover{ color:var(--accent-text); }
+
+/* The skip link moves the reading position as well as the scroll, which
+   needs the landmark to be focusable. It is not a control, so it does
+   not draw a ring of its own. */
+main[tabindex="-1"]{ outline:none; }
+
+.a11y{ position:fixed; left:16px; bottom:16px; z-index:60; }
+.a11y__fab{
+  display:grid; place-items:center; width:48px; height:48px;
+  border-radius:50%; background:var(--ink); color:var(--shell);
+  border:1px solid var(--ink); cursor:pointer;
+  font:inherit; padding:0;
+  transition:background .25s var(--ease), color .25s var(--ease);
+}
+.a11y__fab:hover{ background:var(--accent); border-color:var(--accent); color:var(--ink); }
+.a11y__fab svg{ width:24px; height:24px; display:block; }
+.a11y__panel{
+  position:absolute; left:0; bottom:60px; width:258px;
+  display:flex; flex-direction:column; gap:6px;
+  padding:16px; border:1px solid var(--edge); border-radius:2px;
+  background:#201A16;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,0.6);
+}
+.a11y__panel[hidden]{ display:none; }
+.a11y__h{
+  margin:0; font-family:var(--m); font-weight:500; text-transform:uppercase;
+  font-size:calc(10.5px * var(--ts)); letter-spacing:.16em; color:var(--dim);
+  padding-bottom:6px;
+}
+.a11y__b{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; min-height:44px; text-align:left; cursor:pointer;
+  padding:10px 13px; border:1px solid var(--edge); border-radius:2px;
+  background:var(--shell); color:var(--ink);
+  font-family:var(--f); font-size:calc(14px * var(--ts)); line-height:1.3;
+  transition:background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.a11y__b:hover{ border-color:var(--accent-text); color:var(--accent-text); }
+.a11y__b[aria-pressed="true"]{ background:var(--ink); color:var(--shell); border-color:var(--ink); }
+.a11y__b[aria-pressed="true"]:hover{ background:var(--accent); color:var(--ink); border-color:var(--accent); }
+/* The mark is the state for anyone who cannot tell the two fills apart. */
+.a11y__b::after{ content:''; font-family:var(--m); font-size:calc(13px * var(--ts)); }
+.a11y__b[aria-pressed="true"]::after{ content:'ON'; }
+.a11y__b[aria-pressed="false"]::after{ content:'OFF'; color:var(--dim); }
+.a11y__b--reset{ margin-top:4px; justify-content:center; }
+.a11y__b--reset::after{ content:none; }
+.a11y__lvl{ font-family:var(--m); font-size:calc(12px * var(--ts)); color:inherit; }
+.a11y__link{
+  display:inline-flex; align-items:center; min-height:44px;
+  font-size:calc(13px * var(--ts)); color:var(--body);
+  border-bottom:1px solid var(--edge); align-self:flex-start; padding-bottom:1px;
+}
+.a11y__link:hover{ color:var(--accent-text); border-color:var(--accent-text); }
+
+html.a11y-text-1{ --ts:1.12; }
+html.a11y-text-2{ --ts:1.25; }
+html.a11y-text-3{ --ts:1.4; }
+html.a11y-underline a{ text-decoration:underline; text-underline-offset:3px; }
+html.a11y-no-motion{ scroll-behavior:auto; }
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after{
+  animation-duration:.001ms !important;
+  animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;
+  scroll-behavior:auto !important;
+}
+
+/* High contrast is the same everywhere: black ground, white text, yellow
+   links. The gradient this page is built on has to be stated away. */
+html.a11y-contrast{
+  --shell:#000000; --ink:#FFFFFF; --body:#FFFFFF; --dim:#FFFFFF;
+  --accent:#FFFF00; --accent-text:#FFFF00; --accent-hi:#FFFF00; --accent-lo:#FFFF00;
+  --amber:#FFFF00; --hair:#FFFFFF; --edge:#FFFFFF;
+  background:#000000;
+}
+html.a11y-contrast body{ background:#000000; color:#FFFFFF; }
+html.a11y-contrast ::selection{ background:#FFFF00; color:#000000; }
+html.a11y-contrast a{ color:#FFFF00; }
+html.a11y-contrast h1, html.a11y-contrast p, html.a11y-contrast span{ color:#FFFFFF; }
+html.a11y-contrast .lead b{ color:#FFFFFF; }
+html.a11y-contrast .wordmark i, html.a11y-contrast .foot i{ color:#FFFF00; }
+html.a11y-contrast .wordmark u{ background:#FFFF00; }
+html.a11y-contrast .cta, html.a11y-contrast .skip,
+html.a11y-contrast .a11y__b, html.a11y-contrast .a11y__fab{
+  background:#000000; color:#FFFF00; border:1px solid #FFFFFF;
+}
+html.a11y-contrast .cta__sq{ background:#FFFF00; }
+html.a11y-contrast .a11y__panel{ background:#000000; border-color:#FFFFFF; box-shadow:none; }
+html.a11y-contrast .a11y__b[aria-pressed="true"]{ background:#FFFF00; color:#000000; border-color:#FFFF00; }
+html.a11y-contrast .a11y__b[aria-pressed="false"]::after{ color:#FFFF00; }
+html.a11y-contrast .eyebrow::after, html.a11y-contrast .foot{ background:#FFFFFF; border-top-color:#FFFFFF; }
+html.a11y-contrast :focus-visible{ outline:3px solid #FFFF00; outline-offset:2px; }
+/* The arrival network is decoration drawn in light on a dark shell. On a
+   black ground it says nothing, so it comes out rather than being recoloured. */
+html.a11y-contrast canvas{ display:none !important; }
 </style>
+<!-- The saved accessibility choices, applied before the first paint so the
+     page never shows itself unadjusted and then correct it. -->
+<script>
+(function(){
+  try{
+    var r = document.documentElement, g = function(k){ return localStorage.getItem('a11y:' + k); };
+    if(g('contrast'))  r.classList.add('a11y-contrast');
+    if(g('underline')) r.classList.add('a11y-underline');
+    if(g('motion'))    r.classList.add('a11y-no-motion');
+    var t = parseInt(g('text'), 10);
+    if(t >= 1 && t <= 3) r.classList.add('a11y-text-' + t);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <canvas id="net" aria-hidden="true"></canvas>
 
 <a class="wordmark" href="/" aria-label="Synecura, back to the site"><b>Syne</b><i>cura</i><u></u></a>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="eyebrow rv"><span class="mono">Get started</span></div>
   <h1 class="rv">Request sent.</h1>
   <p class="lead rv" id="line">We will get back to you by email.</p>
@@ -148,7 +289,34 @@ h1{
 
 <div class="foot">
   <span class="mono">Syne<i>cura</i> &middot; Custom systems for operations</span>
-  <span class="mono">&copy; 2026</span>
+  <span class="mono"><a href="/accessibility/">Accessibility</a> &middot; &copy; 2026</span>
+</div>
+
+
+<!-- ACCESSIBILITY TOOLBAR
+     Bottom left, clear of the booking pill. Every switch is a class on
+     <html> and a line in localStorage, so a choice survives the next page. -->
+<div class="a11y">
+  <button class="a11y__fab" id="a11y-fab" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="4.2" r="1.9" fill="currentColor" stroke="none"></circle>
+      <path d="M4.4 8.2h15.2"></path>
+      <path d="M12 8.2v6"></path>
+      <path d="M12 14.2 9.2 21"></path>
+      <path d="M12 14.2 14.8 21"></path>
+    </svg>
+  </button>
+  <div class="a11y__panel" id="a11y-panel" role="group" aria-labelledby="a11y-h" hidden>
+    <p class="a11y__h" id="a11y-h">Accessibility</p>
+    <button class="a11y__b" type="button" data-a11y="text" aria-pressed="false">
+      <span>Increase text size</span><span class="a11y__lvl" id="a11y-lvl" aria-hidden="true"></span>
+    </button>
+    <button class="a11y__b" type="button" data-a11y="contrast" aria-pressed="false"><span>High contrast</span></button>
+    <button class="a11y__b" type="button" data-a11y="underline" aria-pressed="false"><span>Underline all links</span></button>
+    <button class="a11y__b" type="button" data-a11y="motion" aria-pressed="false"><span>Stop animations</span></button>
+    <button class="a11y__b a11y__b--reset" type="button" data-a11y="reset"><span>Reset all</span></button>
+    <a class="a11y__link" href="/accessibility/">Accessibility statement</a>
+  </div>
 </div>
 
 <script>
@@ -180,7 +348,12 @@ h1{
   var canvas = document.getElementById('net');
   if(!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  /* The toolbar's stop animations switch is a second source of the same
+     signal, and arrives through the same object. */
+  var reduce = { get matches(){
+    return reduceMQ.matches || document.documentElement.classList.contains('a11y-no-motion');
+  } };
 
   var ACC='#9B4A32', HOT='#CE8A52', AMB='#8A6A3E', SLATE='rgba(239,231,218,0.20)';
   function hexA(hex,a){
@@ -347,6 +520,99 @@ h1{
     clearTimeout(rz);
     rz = setTimeout(function(){ size(); if(reduce.matches) draw(); }, 140);
   });
+})();
+</script>
+<script>
+/* ============================================================
+   ACCESSIBILITY TOOLBAR
+   Four switches and a reset. Each one is a class on <html> and a key in
+   localStorage. The classes are applied before this runs, by the inline
+   script in <head>, so a reload does not flash the unadjusted page.
+   ============================================================ */
+(function(){
+  var root = document.documentElement;
+  var fab = document.getElementById('a11y-fab');
+  var panel = document.getElementById('a11y-panel');
+  if(!fab || !panel) return;
+  var lvlOut = document.getElementById('a11y-lvl');
+  var STEPS = 3;
+
+  function read(k){ try{ return localStorage.getItem('a11y:' + k); }catch(e){ return null; } }
+  function write(k, v){
+    try{
+      if(v === null) localStorage.removeItem('a11y:' + k);
+      else localStorage.setItem('a11y:' + k, v);
+    }catch(e){}
+  }
+
+  var SWITCHES = {
+    contrast:  'a11y-contrast',
+    underline: 'a11y-underline',
+    motion:    'a11y-no-motion'
+  };
+
+  function textStep(){
+    for(var i = 1; i <= STEPS; i++){
+      if(root.classList.contains('a11y-text-' + i)) return i;
+    }
+    return 0;
+  }
+  function setTextStep(n){
+    for(var i = 1; i <= STEPS; i++) root.classList.toggle('a11y-text-' + i, i === n);
+    write('text', n ? String(n) : null);
+  }
+
+  function paint(){
+    var step = textStep();
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-a11y]'), function(b){
+      var k = b.dataset.a11y;
+      if(k === 'reset') return;
+      var on = k === 'text' ? step > 0 : root.classList.contains(SWITCHES[k]);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if(lvlOut) lvlOut.textContent = step ? step + '/' + STEPS : '';
+    /* Said out loud, because the number beside the button is hidden from
+       anyone who is listening rather than looking. */
+    var tb = panel.querySelector('[data-a11y="text"] span');
+    if(tb) tb.textContent = step ? 'Increase text size, step ' + step + ' of ' + STEPS : 'Increase text size';
+  }
+
+  panel.addEventListener('click', function(e){
+    var b = e.target.closest('[data-a11y]');
+    if(!b) return;
+    var k = b.dataset.a11y;
+    if(k === 'text'){
+      setTextStep((textStep() + 1) % (STEPS + 1));
+    }else if(k === 'reset'){
+      setTextStep(0);
+      Object.keys(SWITCHES).forEach(function(key){
+        root.classList.remove(SWITCHES[key]);
+        write(key, null);
+      });
+    }else{
+      var on = root.classList.toggle(SWITCHES[k]);
+      write(k, on ? '1' : null);
+    }
+    paint();
+  });
+
+  function open(yes){
+    panel.hidden = !yes;
+    fab.setAttribute('aria-expanded', yes ? 'true' : 'false');
+  }
+  fab.addEventListener('click', function(){ open(panel.hidden); });
+  /* Escape closes it, and a click anywhere else does too, but not a click
+     that lands inside the panel or on the button that opened it. */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !panel.hidden){ open(false); fab.focus(); }
+  });
+  document.addEventListener('click', function(e){
+    if(panel.hidden) return;
+    if(panel.contains(e.target) || fab.contains(e.target)) return;
+    open(false);
+  });
+
+  paint();
 })();
 </script>
 
